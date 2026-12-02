@@ -1,0 +1,122 @@
+[
+  {
+    "id": "local_001",
+    "question": "Toplam kaç müşteri var?",
+    "reference_sql": "SELECT COUNT(*) FROM customers",
+    "ordered": false,
+    "language": "tr",
+    "category": "count"
+  },
+  {
+    "id": "local_002",
+    "question": "Tamamlanmış sipariş sayısı kaçtır?",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE status = 'completed'",
+    "ordered": false,
+    "language": "tr",
+    "category": "filter"
+  },
+  {
+    "id": "local_003",
+    "question": "Tamamlanmış siparişlerin toplam satış tutarı nedir?",
+    "reference_sql": "SELECT SUM(oi.quantity * p.unit_price * (1 - COALESCE(oi.discount, 0))) FROM order_items oi JOIN orders o ON oi.order_id = o.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'completed'",
+    "ordered": false,
+    "language": "tr",
+    "category": "business_rule"
+  },
+  {
+    "id": "local_004",
+    "question": "What is the average unit price of all products?",
+    "reference_sql": "SELECT AVG(unit_price) FROM products",
+    "ordered": false,
+    "language": "en",
+    "category": "aggregation"
+  },
+  {
+    "id": "local_005",
+    "question": "En fazla sipariş veren ilk 3 müşteriyi listele. Yalnızca müşteri adı ve sipariş sayısını göster. Eşitlik durumunda müşteri ID artan sıralansın.",
+    "reference_sql": "SELECT c.customer_name, COUNT(o.order_id) FROM customers c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.customer_id, c.customer_name ORDER BY COUNT(o.order_id) DESC, c.customer_id ASC LIMIT 3",
+    "ordered": true,
+    "language": "tr",
+    "category": "ranking"
+  },
+  {
+    "id": "local_006",
+    "question": "1 Ocak 2026 ile 28 Şubat 2026 tarihleri arasında, sınır tarihler dahil, sipariş tarihi bulunan ve durumu tamamlanmış olan kaç sipariş var?",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE order_date BETWEEN '2026-01-01' AND '2026-02-28' AND status = 'completed'",
+    "ordered": false,
+    "language": "tr",
+    "category": "date"
+  },
+  {
+    "id": "local_007",
+    "question": "Her sipariş durumunu ve o durumdaki sipariş sayısını listele.",
+    "reference_sql": "SELECT status, COUNT(*) FROM orders GROUP BY status",
+    "ordered": false,
+    "language": "tr",
+    "category": "group_by"
+  },
+  {
+    "id": "local_008",
+    "question": "List the product name and unit price of all products, ordered by unit price descending and product ID ascending for ties.",
+    "reference_sql": "SELECT product_name, unit_price FROM products ORDER BY unit_price DESC, product_id ASC",
+    "ordered": true,
+    "language": "en",
+    "category": "sorting"
+  },
+  {
+    "id": "local_009",
+    "question": "İptal edilmiş siparişlerin sayısı kaçtır?",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled'",
+    "ordered": false,
+    "language": "tr",
+    "category": "filter"
+  },
+  {
+    "id": "local_010",
+    "question": "How many orders have a status of pending?",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE status = 'pending'",
+    "ordered": false,
+    "language": "en",
+    "category": "filter"
+  },
+  {
+    "id": "local_011",
+    "question": "En yüksek ürün birim fiyatı nedir?",
+    "reference_sql": "SELECT MAX(unit_price) FROM products",
+    "ordered": false,
+    "language": "tr",
+    "category": "aggregation"
+  },
+  {
+    "id": "local_012",
+    "question": "List each product category and its product count.",
+    "reference_sql": "SELECT category, COUNT(*) FROM products GROUP BY category",
+    "ordered": false,
+    "language": "en",
+    "category": "group_by"
+  },
+  {
+    "id": "local_013",
+    "question": "Hiçbir sipariş vermemiş müşterilerin yalnızca isimlerini listele.",
+    "reference_sql": "SELECT c.customer_name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id)",
+    "ordered": false,
+    "language": "tr",
+    "category": "subquery"
+  },
+  {
+    "id": "local_014",
+    "question": "What is the total quantity across all order items, regardless of order status?",
+    "reference_sql": "SELECT SUM(quantity) FROM order_items",
+    "ordered": false,
+    "language": "en",
+    "category": "aggregation"
+  },
+  {
+    "id": "local_015",
+    "question": "2025 yılında sipariş tarihi bulunan siparişlerin sayısı kaçtır?",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01'",
+    "ordered": false,
+    "language": "tr",
+    "category": "date"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "dataset": "TURSpider",
+  "git_revision": "49bb962d60bac1718e33113fb8ca4a7824e53bb2",
+  "source_rows": 1034,
+  "unique_prepared_rows": 1025,
+  "excluded_exact_duplicates": 9,
+  "sample_size": 50,
+  "sampling_seed": 42,
+  "sampling_strategy": "proportional_difficulty",
+  "sample_databases": 16,
+  "valid_references": 46,
+  "invalid_references": 4,
+  "planned_experiments": 200,
+  "sample_sha256": "76793630892aaf2347d89d3f143747ae50cc8ea737c5cfa95420fe622d06b7eb",
+  "source_sha256": "ef2f35958e6fda764ae14cc9dd7032ff94b0945b82e6f38fb88880625ede8329",
+  "license_verified": false
+}

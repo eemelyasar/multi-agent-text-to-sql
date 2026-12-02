@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+groq
+langgraph
+langchain-core
+langchain-groq
+sentence-transformers
+sqlglot
+pydantic
+pytest
+httpx
+pandas
+numpy
+streamlit

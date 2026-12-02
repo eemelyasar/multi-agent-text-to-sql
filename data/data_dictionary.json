@@ -1,0 +1,58 @@
+{
+  "database_description": "Örnek satış veritabanı. Müşteriler, ürünler, siparişler ve sipariş kalemleri hakkında bilgi içerir.",
+  "tables": {
+    "customers": {
+      "description": "Müşteri bilgilerini tutar.",
+      "columns": {
+        "customer_id": "Müşterinin benzersiz kimliği.",
+        "customer_name": "Müşterinin adı.",
+        "city": "Müşterinin yaşadığı şehir.",
+        "segment": "Müşterinin segmenti; bireysel veya kurumsal."
+      }
+    },
+    "products": {
+      "description": "Satılan ürünlerin bilgilerini tutar.",
+      "columns": {
+        "product_id": "Ürünün benzersiz kimliği.",
+        "product_name": "Ürünün adı.",
+        "category": "Ürünün kategorisi.",
+        "unit_price": "Ürünün birim satış fiyatı."
+      }
+    },
+    "orders": {
+      "description": "Müşterilerin sipariş bilgilerini tutar.",
+      "columns": {
+        "order_id": "Siparişin benzersiz kimliği.",
+        "customer_id": "Siparişi veren müşterinin kimliği.",
+        "order_date": "Sipariş tarihi.",
+        "status": "Sipariş durumu: completed, cancelled veya pending."
+      }
+    },
+    "order_items": {
+      "description": "Siparişlerde bulunan ürünleri ve miktarlarını tutar.",
+      "columns": {
+        "order_item_id": "Sipariş kaleminin benzersiz kimliği.",
+        "order_id": "Kalemin ait olduğu sipariş.",
+        "product_id": "Siparişteki ürünün kimliği.",
+        "quantity": "Satılan ürün miktarı.",
+        "discount": "İndirim oranı. Örneğin 0.10 yüzde 10 indirim anlamına gelir."
+      }
+    }
+  },
+  "relationships": [
+    "orders.customer_id = customers.customer_id",
+    "order_items.order_id = orders.order_id",
+    "order_items.product_id = products.product_id"
+  ],
+  "business_rules": [
+    "Tamamlanmış siparişler açıkça istendiğinde orders.status = 'completed' filtresi kullanılır.",
+    "İptal edilmiş siparişler açıkça istendiğinde orders.status = 'cancelled' filtresi kullanılır.",
+    "Bekleyen siparişler açıkça istendiğinde orders.status = 'pending' filtresi kullanılır.",
+    "Kullanıcı sipariş durumu belirtmediyse kendiliğinden status filtresi eklenmez.",
+    "Tüm siparişler veya tüm sipariş durumları istendiğinde status filtresi eklenmez.",
+    "İndirimli satış tutarı order_items.quantity * products.unit_price * (1 - COALESCE(order_items.discount, 0)) şeklinde hesaplanır.",
+    "İndirim oranı ondalık biçimdedir. 0.10 değeri yüzde 10 indirimi ifade eder.",
+    "Müşteri bazında satış tutarı hesaplanırken customers, orders, order_items ve products tabloları gerçek Foreign Key ilişkileri üzerinden birleştirilir.",
+    "Toplam satış tutarı hesaplanırken ilgili sipariş kalemlerinin indirimli satış tutarları SUM ile toplanır."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "automated_tests_passed": 891,
+  "bird_reference_queries_verified": 250,
+  "turspider_reference_queries_verified": 50,
+  "bird_planned_experiments": 1000,
+  "bird_completed_experiments": 3,
+  "turspider_planned_experiments": 200,
+  "turspider_completed_experiments": 0,
+  "academic_evaluation_complete": false,
+  "blocker": "Groq API rate limit",
+  "external_datasets_included": false,
+  "browser_csv_download_verified": false
+}

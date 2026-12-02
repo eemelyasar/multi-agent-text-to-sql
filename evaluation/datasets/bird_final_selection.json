@@ -1,0 +1,30 @@
+{
+  "question_count": 250,
+  "excluded_pilot_questions": [
+    "bird_0000",
+    "bird_0052",
+    "bird_0119"
+  ],
+  "replacements": [
+    {
+      "removed": "bird_0000",
+      "replacement": "bird_0002",
+      "database": "california_schools",
+      "difficulty": "moderate"
+    },
+    {
+      "removed": "bird_0052",
+      "replacement": "bird_0049",
+      "database": "card_games",
+      "difficulty": "simple"
+    },
+    {
+      "removed": "bird_0119",
+      "replacement": "bird_0123",
+      "database": "codebase_community",
+      "difficulty": "moderate"
+    }
+  ],
+  "replacement_seed": 42,
+  "sha256": "9e4c7c02726c9b9e0f60bebd27617e429824ebc0cdfb2a8db9dfc6d3c83988a7"
+}

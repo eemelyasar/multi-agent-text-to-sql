@@ -1,0 +1,90 @@
+[
+  {
+    "columns": 89,
+    "original_characters": 6671,
+    "compact_characters": 2367,
+    "reduction_pct": 64.52,
+    "db_id": "california_schools",
+    "rag_character_budget": 8000
+  },
+  {
+    "columns": 115,
+    "original_characters": 8445,
+    "compact_characters": 3022,
+    "reduction_pct": 64.22,
+    "db_id": "card_games",
+    "rag_character_budget": 8000
+  },
+  {
+    "columns": 71,
+    "original_characters": 5344,
+    "compact_characters": 1935,
+    "reduction_pct": 63.79,
+    "db_id": "codebase_community",
+    "rag_character_budget": 8000
+  },
+  {
+    "columns": 21,
+    "original_characters": 1595,
+    "compact_characters": 1595,
+    "reduction_pct": 0.0,
+    "db_id": "debit_card_specializing",
+    "rag_character_budget": 24000
+  },
+  {
+    "columns": 199,
+    "original_characters": 15291,
+    "compact_characters": 5260,
+    "reduction_pct": 65.6,
+    "db_id": "european_football_2",
+    "rag_character_budget": 8000
+  },
+  {
+    "columns": 55,
+    "original_characters": 3913,
+    "compact_characters": 3913,
+    "reduction_pct": 0.0,
+    "db_id": "financial",
+    "rag_character_budget": 24000
+  },
+  {
+    "columns": 94,
+    "original_characters": 6906,
+    "compact_characters": 2871,
+    "reduction_pct": 58.43,
+    "db_id": "formula_1",
+    "rag_character_budget": 8000
+  },
+  {
+    "columns": 48,
+    "original_characters": 3542,
+    "compact_characters": 3542,
+    "reduction_pct": 0.0,
+    "db_id": "student_club",
+    "rag_character_budget": 24000
+  },
+  {
+    "columns": 31,
+    "original_characters": 2390,
+    "compact_characters": 2390,
+    "reduction_pct": 0.0,
+    "db_id": "superhero",
+    "rag_character_budget": 24000
+  },
+  {
+    "columns": 64,
+    "original_characters": 4430,
+    "compact_characters": 1293,
+    "reduction_pct": 70.81,
+    "db_id": "thrombosis_prediction",
+    "rag_character_budget": 8000
+  },
+  {
+    "columns": 11,
+    "original_characters": 819,
+    "compact_characters": 819,
+    "reduction_pct": 0.0,
+    "db_id": "toxicology",
+    "rag_character_budget": 24000
+  }
+]
