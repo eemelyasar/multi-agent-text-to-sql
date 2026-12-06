@@ -1,0 +1,14 @@
+{
+  "dataset": "turspider",
+  "phase": "pilot",
+  "planned": 4,
+  "completed": 4,
+  "pending": 0,
+  "attempt_records": 4,
+  "known_tokens_all_attempts": 10812,
+  "missing_usage_calls": 0,
+  "complete": true,
+  "status_counts": {
+    "completed": 4
+  }
+}

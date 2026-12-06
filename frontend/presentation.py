@@ -149,3 +149,61 @@ def metrics_to_dataframe(metrics):
             "Duration (s)",
         ],
     )
+
+
+def trace_to_dataframe(result):
+
+    rows = []
+
+    labels = {
+        "search_schema": "Schema Search",
+        "get_table_info": "Table Information",
+        "execute_candidate": "SQL Execution",
+        "finish": "Submit Candidate",
+        "independent_validator": "Independent Validator",
+        "invalid_action": "Invalid Tool Request",
+    }
+
+    for entry in result.get("tool_trace", []):
+
+        rows.append({
+            "Attempt": entry.get("attempt"),
+            "Step": entry.get("step"),
+            "Agent": AGENT_LABELS.get(
+                entry.get("agent"),
+                entry.get("agent", ""),
+            ),
+            "Tool": labels.get(
+                entry.get("tool"),
+                entry.get("tool", ""),
+            ),
+            "Status": (
+                "Passed"
+                if entry.get("success")
+                else "Not passed"
+            ),
+            "Observation": entry.get(
+                "observation", ""
+            ),
+            "Decision": entry.get(
+                "decision", ""
+            ),
+            "Next Action": entry.get(
+                "next_action", ""
+            ),
+        })
+
+    return pd.DataFrame(
+        rows,
+        columns=[
+            "Attempt",
+            "Step",
+            "Agent",
+            "Tool",
+            "Status",
+            "Observation",
+            "Decision",
+            "Next Action",
+        ],
+        dtype=object,
+    )

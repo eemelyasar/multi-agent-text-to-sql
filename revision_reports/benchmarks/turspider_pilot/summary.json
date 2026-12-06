@@ -1,0 +1,94 @@
+[
+  {
+    "method": "basic_llm",
+    "planned": 1,
+    "completed": 1,
+    "remaining": 0,
+    "execution_success_count": 1,
+    "correct": 1,
+    "accepted_correct": 1,
+    "partial_accuracy_pct": 100.0,
+    "accepted_accuracy_pct": 100.0,
+    "final_accuracy_pct": 100.0,
+    "average_duration_seconds": 1.334703,
+    "median_duration_seconds": 1.334703,
+    "average_tokens": 740,
+    "total_tokens_completed": 740,
+    "total_tokens_all_attempts": 740,
+    "total_llm_calls": 1,
+    "missing_usage_calls": 0,
+    "attempt_status_counts": {
+      "completed": 1
+    },
+    "experiment_complete": true
+  },
+  {
+    "method": "rag_llm",
+    "planned": 1,
+    "completed": 1,
+    "remaining": 0,
+    "execution_success_count": 1,
+    "correct": 1,
+    "accepted_correct": 1,
+    "partial_accuracy_pct": 100.0,
+    "accepted_accuracy_pct": 100.0,
+    "final_accuracy_pct": 100.0,
+    "average_duration_seconds": 3.177593,
+    "median_duration_seconds": 3.177593,
+    "average_tokens": 1703,
+    "total_tokens_completed": 1703,
+    "total_tokens_all_attempts": 1703,
+    "total_llm_calls": 1,
+    "missing_usage_calls": 0,
+    "attempt_status_counts": {
+      "completed": 1
+    },
+    "experiment_complete": true
+  },
+  {
+    "method": "single_react",
+    "planned": 1,
+    "completed": 1,
+    "remaining": 0,
+    "execution_success_count": 1,
+    "correct": 1,
+    "accepted_correct": 1,
+    "partial_accuracy_pct": 100.0,
+    "accepted_accuracy_pct": 100.0,
+    "final_accuracy_pct": 100.0,
+    "average_duration_seconds": 1.34783,
+    "median_duration_seconds": 1.34783,
+    "average_tokens": 911,
+    "total_tokens_completed": 911,
+    "total_tokens_all_attempts": 911,
+    "total_llm_calls": 1,
+    "missing_usage_calls": 0,
+    "attempt_status_counts": {
+      "completed": 1
+    },
+    "experiment_complete": true
+  },
+  {
+    "method": "multi_agent",
+    "planned": 1,
+    "completed": 1,
+    "remaining": 0,
+    "execution_success_count": 1,
+    "correct": 1,
+    "accepted_correct": 1,
+    "partial_accuracy_pct": 100.0,
+    "accepted_accuracy_pct": 100.0,
+    "final_accuracy_pct": 100.0,
+    "average_duration_seconds": 6.558813,
+    "median_duration_seconds": 6.558813,
+    "average_tokens": 7458,
+    "total_tokens_completed": 7458,
+    "total_tokens_all_attempts": 7458,
+    "total_llm_calls": 5,
+    "missing_usage_calls": 0,
+    "attempt_status_counts": {
+      "completed": 1
+    },
+    "experiment_complete": true
+  }
+]

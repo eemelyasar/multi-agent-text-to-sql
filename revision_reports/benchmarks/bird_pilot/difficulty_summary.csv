@@ -1,0 +1,9 @@
+﻿method,difficulty,completed,correct,partial_accuracy_pct
+basic_llm,moderate,1,0,0.0
+basic_llm,simple,1,0,0.0
+multi_agent,moderate,1,0,0.0
+multi_agent,simple,1,0,0.0
+rag_llm,moderate,1,0,0.0
+rag_llm,simple,1,0,0.0
+single_react,moderate,1,0,0.0
+single_react,simple,1,0,0.0

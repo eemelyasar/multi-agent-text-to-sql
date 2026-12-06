@@ -1,0 +1,206 @@
+{
+  "bird_pilot": {
+    "planned": 8,
+    "completed": 8,
+    "pending": 0,
+    "common_question_count": 2,
+    "common_question_ids": [
+      "bird_0000",
+      "bird_0052"
+    ],
+    "known_tokens_all_attempts": 59675,
+    "missing_usage_calls": 4,
+    "complete": true,
+    "comparison": [
+      {
+        "method": "basic_llm",
+        "common_questions": 2,
+        "correct": 0,
+        "accuracy_pct": 0.0,
+        "average_tokens": 2536.5,
+        "average_duration_seconds": 31.58,
+        "median_duration_seconds": 31.58
+      },
+      {
+        "method": "rag_llm",
+        "common_questions": 2,
+        "correct": 0,
+        "accuracy_pct": 0.0,
+        "average_tokens": 5155,
+        "average_duration_seconds": 3.55,
+        "median_duration_seconds": 3.55
+      },
+      {
+        "method": "single_react",
+        "common_questions": 2,
+        "correct": 0,
+        "accuracy_pct": 0.0,
+        "average_tokens": 2783,
+        "average_duration_seconds": 1.88,
+        "median_duration_seconds": 1.88
+      },
+      {
+        "method": "multi_agent",
+        "common_questions": 2,
+        "correct": 0,
+        "accuracy_pct": 0.0,
+        "average_tokens": 12365.5,
+        "average_duration_seconds": 69.37,
+        "median_duration_seconds": 69.37
+      }
+    ]
+  },
+  "turspider_pilot": {
+    "planned": 4,
+    "completed": 4,
+    "pending": 0,
+    "common_question_count": 1,
+    "common_question_ids": [
+      "turspider_0000"
+    ],
+    "known_tokens_all_attempts": 10812,
+    "missing_usage_calls": 0,
+    "complete": true,
+    "comparison": [
+      {
+        "method": "basic_llm",
+        "common_questions": 1,
+        "correct": 1,
+        "accuracy_pct": 100.0,
+        "average_tokens": 740,
+        "average_duration_seconds": 1.33,
+        "median_duration_seconds": 1.33
+      },
+      {
+        "method": "rag_llm",
+        "common_questions": 1,
+        "correct": 1,
+        "accuracy_pct": 100.0,
+        "average_tokens": 1703,
+        "average_duration_seconds": 3.18,
+        "median_duration_seconds": 3.18
+      },
+      {
+        "method": "single_react",
+        "common_questions": 1,
+        "correct": 1,
+        "accuracy_pct": 100.0,
+        "average_tokens": 911,
+        "average_duration_seconds": 1.35,
+        "median_duration_seconds": 1.35
+      },
+      {
+        "method": "multi_agent",
+        "common_questions": 1,
+        "correct": 1,
+        "accuracy_pct": 100.0,
+        "average_tokens": 7458,
+        "average_duration_seconds": 6.56,
+        "median_duration_seconds": 6.56
+      }
+    ]
+  },
+  "bird_final": {
+    "planned": 1000,
+    "completed": 0,
+    "pending": 1000,
+    "common_question_count": 0,
+    "common_question_ids": [],
+    "known_tokens_all_attempts": 0,
+    "missing_usage_calls": 0,
+    "complete": false,
+    "comparison": [
+      {
+        "method": "basic_llm",
+        "common_questions": 0,
+        "correct": 0,
+        "accuracy_pct": null,
+        "average_tokens": null,
+        "average_duration_seconds": null,
+        "median_duration_seconds": null
+      },
+      {
+        "method": "rag_llm",
+        "common_questions": 0,
+        "correct": 0,
+        "accuracy_pct": null,
+        "average_tokens": null,
+        "average_duration_seconds": null,
+        "median_duration_seconds": null
+      },
+      {
+        "method": "single_react",
+        "common_questions": 0,
+        "correct": 0,
+        "accuracy_pct": null,
+        "average_tokens": null,
+        "average_duration_seconds": null,
+        "median_duration_seconds": null
+      },
+      {
+        "method": "multi_agent",
+        "common_questions": 0,
+        "correct": 0,
+        "accuracy_pct": null,
+        "average_tokens": null,
+        "average_duration_seconds": null,
+        "median_duration_seconds": null
+      }
+    ]
+  },
+  "turspider_final": {
+    "planned": 200,
+    "completed": 25,
+    "pending": 175,
+    "common_question_count": 6,
+    "common_question_ids": [
+      "turspider_0005",
+      "turspider_0030",
+      "turspider_0055",
+      "turspider_0060",
+      "turspider_0061",
+      "turspider_0090"
+    ],
+    "known_tokens_all_attempts": 77415,
+    "missing_usage_calls": 3,
+    "complete": false,
+    "comparison": [
+      {
+        "method": "basic_llm",
+        "common_questions": 6,
+        "correct": 5,
+        "accuracy_pct": 83.33,
+        "average_tokens": 948.17,
+        "average_duration_seconds": 1.48,
+        "median_duration_seconds": 1.6
+      },
+      {
+        "method": "rag_llm",
+        "common_questions": 6,
+        "correct": 5,
+        "accuracy_pct": 83.33,
+        "average_tokens": 1858.5,
+        "average_duration_seconds": 2.03,
+        "median_duration_seconds": 1.73
+      },
+      {
+        "method": "single_react",
+        "common_questions": 6,
+        "correct": 4,
+        "accuracy_pct": 66.67,
+        "average_tokens": 1110.67,
+        "average_duration_seconds": 1.49,
+        "median_duration_seconds": 1.34
+      },
+      {
+        "method": "multi_agent",
+        "common_questions": 6,
+        "correct": 4,
+        "accuracy_pct": 66.67,
+        "average_tokens": 8814.17,
+        "average_duration_seconds": 37.72,
+        "median_duration_seconds": 38.52
+      }
+    ]
+  }
+}

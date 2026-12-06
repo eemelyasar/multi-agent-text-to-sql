@@ -1,0 +1,5 @@
+﻿method,planned,completed,remaining,execution_success_count,correct,accepted_correct,partial_accuracy_pct,accepted_accuracy_pct,final_accuracy_pct,average_duration_seconds,median_duration_seconds,average_tokens,total_tokens_completed,total_tokens_all_attempts,total_llm_calls,missing_usage_calls,attempt_status_counts,experiment_complete
+basic_llm,2,2,0,2,0,0,0.0,0.0,0.0,31.575671,31.575671,2536.5,5073,5073,3,1,"{""completed"": 2}",True
+rag_llm,2,2,0,2,0,0,0.0,0.0,0.0,3.545273,3.545273,5155,10310,10310,2,0,"{""completed"": 2}",True
+single_react,2,2,0,2,0,0,0.0,0.0,0.0,1.880203,1.880203,2783,5566,5566,2,0,"{""completed"": 2}",True
+multi_agent,2,2,0,2,0,0,0.0,0.0,0.0,69.370075,69.370075,12365.5,24731,38726,19,3,"{""blocked"": 1, ""completed"": 2}",True

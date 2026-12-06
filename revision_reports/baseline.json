@@ -1,0 +1,18 @@
+{
+  "python_version": "3.15.2 (v3.15.2:5e58eaad7c5, Oct 25 2026, 14:19:34) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "api_title": "Text-to-SQL Multi-Agent System",
+  "model": "openai/gpt-oss-120b",
+  "database_tables": [
+    "customers",
+    "order_items",
+    "orders",
+    "products"
+  ],
+  "sql_execution_success": true,
+  "query_result": [
+    [
+      5
+    ]
+  ],
+  "live_llm_verified": false
+}

@@ -8,7 +8,11 @@ def test_initial_state_contains_all_fields():
         workflow.AgentState.__annotations__.keys()
     )
 
-    assert len(state) == 27
+    assert len(state) == 31
+    assert state["tool_trace"] == []
+    assert state["tool_steps"] == 0
+    assert state["tool_executions"] == 0
+    assert state["react_enabled"] is False
 
 
 def test_initial_state_preserves_original_question():

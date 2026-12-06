@@ -106,11 +106,61 @@ class SQLValidatorAgent:
             )
 
         self._validate_question_aggregation(tree, question)
+        self._validate_explicit_unfiltered_count(
+            tree, question, plan
+        )
+
         self._validate_joins(tree)
         self._validate_filters(tree, plan.get("filters", []))
         self._validate_limit(tree, plan.get('limit'))
 
 
+
+
+    # REVISION_V2_UNFILTERED_COUNT
+
+    def _validate_explicit_unfiltered_count(
+        self,
+        tree,
+        question,
+        plan,
+    ):
+
+        import unicodedata
+
+        normalized = unicodedata.normalize(
+            "NFKC", question
+        ).casefold()
+
+        phrases = (
+            "tüm siparişleri say",
+            "bütün siparişleri say",
+            "count all orders",
+            "count every order",
+        )
+
+        normalized = normalized.strip().rstrip(
+            ".?!"
+        ).strip()
+
+        if normalized not in phrases:
+            return
+
+        if plan.get("filters"):
+            return
+
+        if not isinstance(tree, exp.Select):
+            return
+
+        if not list(tree.find_all(exp.Count)):
+            return
+
+        if tree.args.get("where") is not None:
+
+            raise ValueError(
+                "Tum siparislerin sayilmasi istendi. "
+                "Istenmeyen WHERE filtresi mevcut."
+            )
 
     def _validate_question_aggregation(
         self,
@@ -205,7 +255,24 @@ class SQLValidatorAgent:
                     exp.Neg,
                     exp.Cast,
                     exp.DataType,
+                    exp.TimeToStr,
+                    exp.TsOrDsToTimestamp,
+                    exp.Date,
                 )
+
+                def allowed_filter_node(node):
+
+                    if isinstance(node, exp.Anonymous):
+
+                        return (
+                            node.name.upper() == "DATETIME"
+                            and len(node.expressions) == 1
+                        )
+
+                    return isinstance(
+                        node,
+                        allowed_types,
+                    )
 
                 if not any(
                     isinstance(node, exp.Column)
@@ -216,7 +283,7 @@ class SQLValidatorAgent:
                     )
 
                 if any(
-                    not isinstance(node, allowed_types)
+                    not allowed_filter_node(node)
                     for node in column.walk()
                 ):
                     raise ValueError(
@@ -267,6 +334,22 @@ class SQLValidatorAgent:
             return table_name, column_name
 
         def normalize_value(value):
+
+            if isinstance(value, exp.Neg):
+
+                inner = value.this
+
+                if (
+                    isinstance(inner, exp.Literal)
+                    and not inner.is_string
+                    and inner.is_number
+                ):
+                    return False, "-" + str(inner.this)
+
+                raise ValueError(
+                    "Gecersiz negatif filtre degeri."
+                )
+
             if not isinstance(value, exp.Literal):
                 raise ValueError(
                     "Desteklenmeyen filtre degeri."

@@ -1,0 +1,9 @@
+{
+  "file": "backend/agents/answer_agent.py",
+  "benchmark_source_sha256": "d95c705663a7f462068823213dc22c5463bb725818fbe6b646dce1404aca86b1",
+  "delivery_source_sha256": "852c4929205069a1353be96779fc4de7abeb0f92c1b7521ddb12cc6cb0929da9",
+  "reason": "Live acceptance identified misleading aggregate-result explanation.",
+  "previous_benchmark_results_preserved": true,
+  "new_benchmark_results_mixed": false,
+  "empty_filtered_result_handling": true
+}

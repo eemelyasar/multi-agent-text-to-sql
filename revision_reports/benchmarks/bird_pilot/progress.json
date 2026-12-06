@@ -1,0 +1,15 @@
+{
+  "dataset": "bird",
+  "phase": "pilot",
+  "planned": 8,
+  "completed": 8,
+  "pending": 0,
+  "attempt_records": 9,
+  "known_tokens_all_attempts": 59675,
+  "missing_usage_calls": 4,
+  "complete": true,
+  "status_counts": {
+    "completed": 8,
+    "blocked": 1
+  }
+}

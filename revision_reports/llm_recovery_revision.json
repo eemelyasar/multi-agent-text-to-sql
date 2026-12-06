@@ -1,0 +1,17 @@
+{
+  "changes": {
+    "backend/llm.py": {
+      "before_sha256": "84dff7fea9a8bdee00de07f4a177fbc5934b3f44e115117f8f834a81be748846",
+      "after_sha256": "3b9f65ba01aa89ecd312cde293a6270bb0f212aaebe9b5737b5dfa8a40122b34"
+    },
+    "backend/agents/validator.py": {
+      "before_sha256": "7cd18a1c63d005822d8d1b3660141ffe3cb3776be9c9891534910072ed7c6583",
+      "after_sha256": "a114af57eb73bc7d8dc13c65a6d1018d949dd45f917a7268c72e9dce9f16e0ee"
+    }
+  },
+  "benchmark_results_preserved": true,
+  "recovery_default_enabled": false,
+  "live_recovery_enabled": true,
+  "maximum_invalid_response_retries": 1,
+  "provider_error_root_cause_confirmed": false
+}

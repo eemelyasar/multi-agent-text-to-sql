@@ -1,0 +1,147 @@
+{
+  "api_health": {
+    "status": 200,
+    "success": true,
+    "response": {
+      "status": "ok",
+      "app": "Text-to-SQL Multi-Agent System",
+      "llm_available": false
+    }
+  },
+  "api_docs": {
+    "status": 200,
+    "success": true
+  },
+  "api_schema": {
+    "status": 200,
+    "success": true,
+    "response": {
+      "tables": [
+        "customers",
+        "order_items",
+        "orders",
+        "products"
+      ],
+      "schema": {
+        "customers": [
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "not_null": false,
+            "primary_key": true
+          },
+          {
+            "name": "customer_name",
+            "type": "TEXT",
+            "not_null": true,
+            "primary_key": false
+          },
+          {
+            "name": "city",
+            "type": "TEXT",
+            "not_null": false,
+            "primary_key": false
+          },
+          {
+            "name": "segment",
+            "type": "TEXT",
+            "not_null": false,
+            "primary_key": false
+          }
+        ],
+        "order_items": [
+          {
+            "name": "order_item_id",
+            "type": "INTEGER",
+            "not_null": false,
+            "primary_key": true
+          },
+          {
+            "name": "order_id",
+            "type": "INTEGER",
+            "not_null": true,
+            "primary_key": false
+          },
+          {
+            "name": "product_id",
+            "type": "INTEGER",
+            "not_null": true,
+            "primary_key": false
+          },
+          {
+            "name": "quantity",
+            "type": "INTEGER",
+            "not_null": true,
+            "primary_key": false
+          },
+          {
+            "name": "discount",
+            "type": "REAL",
+            "not_null": false,
+            "primary_key": false
+          }
+        ],
+        "orders": [
+          {
+            "name": "order_id",
+            "type": "INTEGER",
+            "not_null": false,
+            "primary_key": true
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "not_null": true,
+            "primary_key": false
+          },
+          {
+            "name": "order_date",
+            "type": "TEXT",
+            "not_null": true,
+            "primary_key": false
+          },
+          {
+            "name": "status",
+            "type": "TEXT",
+            "not_null": true,
+            "primary_key": false
+          }
+        ],
+        "products": [
+          {
+            "name": "product_id",
+            "type": "INTEGER",
+            "not_null": false,
+            "primary_key": true
+          },
+          {
+            "name": "product_name",
+            "type": "TEXT",
+            "not_null": true,
+            "primary_key": false
+          },
+          {
+            "name": "category",
+            "type": "TEXT",
+            "not_null": false,
+            "primary_key": false
+          },
+          {
+            "name": "unit_price",
+            "type": "REAL",
+            "not_null": true,
+            "primary_key": false
+          }
+        ]
+      }
+    }
+  },
+  "streamlit": {
+    "status": 200,
+    "success": true
+  },
+  "streamlit_health": {
+    "status": 200,
+    "success": true
+  }
+}

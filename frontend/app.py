@@ -19,6 +19,7 @@ from frontend.presentation import (
     result_to_csv,
     result_to_json,
     metrics_to_dataframe,
+    trace_to_dataframe,
 )
 
 
@@ -174,6 +175,43 @@ def show_error(error):
 
 
 def show_workflow(result):
+
+    # REVISION_V2_REACT_TRACE
+
+    st.subheader("ReAct Tool Execution Trace")
+
+    trace_columns = st.columns(2)
+
+    trace_columns[0].metric(
+        "ReAct Tool Steps",
+        result.get("tool_steps", 0),
+    )
+
+    trace_columns[1].metric(
+        "Candidate Executions",
+        result.get("tool_executions", 0),
+    )
+
+    trace = trace_to_dataframe(result)
+
+    if trace.empty:
+
+        st.info("No ReAct tool trace available.")
+
+    else:
+
+        st.dataframe(
+            trace,
+            hide_index=True,
+            width="stretch",
+        )
+
+        st.caption(
+            "Successful tool execution is not final "
+            "approval. The independent Validator "
+            "determines whether a result is accepted."
+        )
+
 
     history = result.get("agent_history", [])
 
@@ -359,6 +397,14 @@ def show_result(result):
             )
 
             st.subheader("SQL Query Result")
+
+            if query_result.get("row_count", 0) == 0:
+
+                st.info(
+                    "Sorgu başarıyla çalıştırıldı. "
+                    "Eşleşen kayıt bulunamadı."
+                )
+
 
             if query_result.get("truncated"):
 

@@ -1,0 +1,13 @@
+{
+  "file": "backend/agents/validator.py",
+  "before_sha256": "a114af57eb73bc7d8dc13c65a6d1018d949dd45f917a7268c72e9dce9f16e0ee",
+  "after_sha256": "d02e3946945cec5068579777f5d904f0a8202e9a9a2a4cda4b57cc90bc2763de",
+  "supported_date_functions": [
+    "STRFTIME",
+    "DATE",
+    "DATETIME"
+  ],
+  "arbitrary_functions_allowed": false,
+  "filter_comparison_preserved": true,
+  "benchmark_results_preserved": true
+}

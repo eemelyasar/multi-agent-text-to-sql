@@ -1,0 +1,14 @@
+{
+  "dataset": "turspider",
+  "phase": "final",
+  "planned": 200,
+  "completed": 25,
+  "pending": 175,
+  "attempt_records": 25,
+  "known_tokens_all_attempts": 77415,
+  "missing_usage_calls": 3,
+  "complete": false,
+  "status_counts": {
+    "completed": 25
+  }
+}

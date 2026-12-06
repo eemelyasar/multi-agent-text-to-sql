@@ -1,4 +1,5 @@
 import logging
+import os
 from time import perf_counter, sleep
 
 from groq import (
@@ -87,6 +88,48 @@ class LLMClient:
         return self.client is not None
 
     def generate(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.0,
+    ) -> str:
+
+        recovery_enabled = (
+            os.getenv(
+                "LLM_INVALID_RESPONSE_RECOVERY",
+                "0",
+            ) == "1"
+        )
+
+        try:
+            return self._generate_with_rate_limit_retry(
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                temperature=temperature,
+            )
+
+        except LLMInvalidResponseError:
+
+            if not recovery_enabled:
+                raise
+
+            logger.warning(
+                "Invalid model response. "
+                "Attempting one bounded recovery."
+            )
+
+            return self._generate_with_rate_limit_retry(
+                system_prompt=(
+                    system_prompt
+                    + "\nReturn a non-empty final response "
+                    "in the requested output format. "
+                    "Do not invoke provider-native tools."
+                ),
+                user_prompt=user_prompt,
+                temperature=temperature,
+            )
+
+    def _generate_with_rate_limit_retry(
         self,
         system_prompt: str,
         user_prompt: str,
@@ -187,7 +230,42 @@ class LLMClient:
 
             try:
 
-                content = response.choices[0].message.content
+                choice = response.choices[0]
+                message = choice.message
+                content = message.content
+
+                if not isinstance(content, str) or not content.strip():
+
+                    reason = getattr(
+                        choice,
+                        "finish_reason",
+                        None,
+                    )
+
+                    known_reasons = (
+                        "stop",
+                        "length",
+                        "tool_calls",
+                        "function_call",
+                        "content_filter",
+                    )
+
+                    if reason not in known_reasons:
+                        reason = "unknown"
+
+                    logger.warning(
+                        "Invalid LLM content: "
+                        "finish_reason=%s, "
+                        "native_tool_calls=%s",
+                        reason,
+                        bool(
+                            getattr(
+                                message,
+                                "tool_calls",
+                                None,
+                            )
+                        ),
+                    )
 
             except (
                 AttributeError,

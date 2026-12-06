@@ -48,7 +48,7 @@ def test_llm_error_preserves_metrics(
 
     original_error = error_type()
 
-    def fail(question):
+    def fail(question, **kwargs):
 
         with agent_scope("orchestrator"):
 
@@ -97,7 +97,7 @@ def test_failed_agent_metrics_are_preserved(
     monkeypatch,
 ):
 
-    def fail(question):
+    def fail(question, **kwargs):
 
         with agent_scope("generate"):
 
@@ -135,7 +135,7 @@ def test_previous_agent_metrics_are_preserved(
     monkeypatch,
 ):
 
-    def fail(question):
+    def fail(question, **kwargs):
 
         with agent_scope("orchestrator"):
 
@@ -178,7 +178,7 @@ def test_unexpected_exception_preserves_metrics(
         "Synthetic unexpected error"
     )
 
-    def fail(question):
+    def fail(question, **kwargs):
 
         record_successful_usage()
 
@@ -206,7 +206,7 @@ def test_failure_duration_is_preserved(
     monkeypatch,
 ):
 
-    def fail(question):
+    def fail(question, **kwargs):
 
         raise LLMTimeoutError()
 
@@ -231,7 +231,7 @@ def test_failed_workflow_resets_usage_scope(
     monkeypatch,
 ):
 
-    def fail(question):
+    def fail(question, **kwargs):
 
         record_successful_usage()
 
@@ -254,7 +254,7 @@ def test_failed_query_does_not_contaminate_next_query(
     monkeypatch,
 ):
 
-    def fail(question):
+    def fail(question, **kwargs):
 
         record_successful_usage()
 
@@ -270,7 +270,7 @@ def test_failed_query_does_not_contaminate_next_query(
 
         wf.run_question("First question")
 
-    def succeed(question):
+    def succeed(question, **kwargs):
 
         record_successful_usage()
 
@@ -292,7 +292,7 @@ def test_nested_failure_preserves_outer_scope(
     monkeypatch,
 ):
 
-    def fail(question):
+    def fail(question, **kwargs):
 
         with agent_scope("inner_agent"):
 

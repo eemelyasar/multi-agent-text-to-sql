@@ -1,0 +1,42 @@
+{
+  "BIRD": {
+    "questions": 250,
+    "reference_sql_roots": {
+      "Select": 248,
+      "Union": 2
+    },
+    "additional_set_operations": [],
+    "additional_set_operation_count": 0
+  },
+  "TURSpider": {
+    "questions": 50,
+    "reference_sql_roots": {
+      "Select": 45,
+      "Intersect": 4,
+      "Union": 1
+    },
+    "additional_set_operations": [
+      {
+        "question_id": "turspider_0030",
+        "operation": "Intersect",
+        "db_id": "konser_şarkıcı"
+      },
+      {
+        "question_id": "turspider_0060",
+        "operation": "Intersect",
+        "db_id": "evcil_hayvanlar_1"
+      },
+      {
+        "question_id": "turspider_0748",
+        "operation": "Intersect",
+        "db_id": "dünya_1"
+      },
+      {
+        "question_id": "turspider_0856",
+        "operation": "Intersect",
+        "db_id": "orkestra"
+      }
+    ],
+    "additional_set_operation_count": 4
+  }
+}

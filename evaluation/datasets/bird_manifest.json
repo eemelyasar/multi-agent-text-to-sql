@@ -1,0 +1,196 @@
+{
+  "repository": "birdsql/bird_mini_dev",
+  "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+  "source_file": "data/mini_dev_sqlite.jsonl",
+  "source_sha256": "926af2a0d1b47e5d0d15a7aa8a34d4721007f4550a881555b6a89496b54a2606",
+  "archive_sha256": "aeb211c0e39010bbdae3838bb5e8bd27dc446ed77495b1709f85ccc9bf67f2be",
+  "sample_sha256": "04410691a307145766f0afc61a7066a471bef1bec8d6f760449f8f76ba030765",
+  "full_question_count": 500,
+  "sample_question_count": 250,
+  "database_count": 11,
+  "sampling_seed": 42,
+  "sampling_strategy": "proportional_stratified_database_and_difficulty",
+  "database_distribution": {
+    "california_schools": 26,
+    "card_games": 35,
+    "codebase_community": 17,
+    "debit_card_specializing": 7,
+    "european_football_2": 16,
+    "financial": 24,
+    "formula_1": 27,
+    "student_club": 17,
+    "superhero": 24,
+    "thrombosis_prediction": 42,
+    "toxicology": 15
+  },
+  "difficulty_distribution": {
+    "moderate": 16,
+    "challenging": 229,
+    "simple": 5
+  },
+  "databases": {
+    "california_schools": {
+      "path": "data/benchmarks/bird/databases/california_schools/california_schools.sqlite",
+      "size_bytes": 11116544,
+      "sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983",
+      "table_count": 3,
+      "tables": [
+        "frpm",
+        "satscores",
+        "schools"
+      ]
+    },
+    "card_games": {
+      "path": "data/benchmarks/bird/databases/card_games/card_games.sqlite",
+      "size_bytes": 261820416,
+      "sha256": "c98bdb57fe7474da798b407785544b9af0daaad5d61fd21e2a73309493bc1227",
+      "table_count": 6,
+      "tables": [
+        "cards",
+        "foreign_data",
+        "legalities",
+        "rulings",
+        "set_translations",
+        "sets"
+      ]
+    },
+    "codebase_community": {
+      "path": "data/benchmarks/bird/databases/codebase_community/codebase_community.sqlite",
+      "size_bytes": 481419264,
+      "sha256": "92101be6d2a9f6adceea59d38f6d1c556087f9eea1432432a21268cb1348036d",
+      "table_count": 8,
+      "tables": [
+        "badges",
+        "comments",
+        "postHistory",
+        "postLinks",
+        "posts",
+        "tags",
+        "users",
+        "votes"
+      ]
+    },
+    "debit_card_specializing": {
+      "path": "data/benchmarks/bird/databases/debit_card_specializing/debit_card_specializing.sqlite",
+      "size_bytes": 34635776,
+      "sha256": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691",
+      "table_count": 5,
+      "tables": [
+        "customers",
+        "gasstations",
+        "products",
+        "transactions_1k",
+        "yearmonth"
+      ]
+    },
+    "european_football_2": {
+      "path": "data/benchmarks/bird/databases/european_football_2/european_football_2.sqlite",
+      "size_bytes": 597754880,
+      "sha256": "f72f5c9b990371417288a67b27a02e601ef904d45525c2c9f7931fb01001c536",
+      "table_count": 7,
+      "tables": [
+        "Country",
+        "League",
+        "Match",
+        "Player",
+        "Player_Attributes",
+        "Team",
+        "Team_Attributes"
+      ]
+    },
+    "financial": {
+      "path": "data/benchmarks/bird/databases/financial/financial.sqlite",
+      "size_bytes": 71294976,
+      "sha256": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e",
+      "table_count": 8,
+      "tables": [
+        "account",
+        "card",
+        "client",
+        "disp",
+        "district",
+        "loan",
+        "order",
+        "trans"
+      ]
+    },
+    "formula_1": {
+      "path": "data/benchmarks/bird/databases/formula_1/formula_1.sqlite",
+      "size_bytes": 22360064,
+      "sha256": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d",
+      "table_count": 13,
+      "tables": [
+        "circuits",
+        "constructorResults",
+        "constructorStandings",
+        "constructors",
+        "driverStandings",
+        "drivers",
+        "lapTimes",
+        "pitStops",
+        "qualifying",
+        "races",
+        "results",
+        "seasons",
+        "status"
+      ]
+    },
+    "student_club": {
+      "path": "data/benchmarks/bird/databases/student_club/student_club.sqlite",
+      "size_bytes": 2641920,
+      "sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77",
+      "table_count": 8,
+      "tables": [
+        "attendance",
+        "budget",
+        "event",
+        "expense",
+        "income",
+        "major",
+        "member",
+        "zip_code"
+      ]
+    },
+    "superhero": {
+      "path": "data/benchmarks/bird/databases/superhero/superhero.sqlite",
+      "size_bytes": 237568,
+      "sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1",
+      "table_count": 10,
+      "tables": [
+        "alignment",
+        "attribute",
+        "colour",
+        "gender",
+        "hero_attribute",
+        "hero_power",
+        "publisher",
+        "race",
+        "superhero",
+        "superpower"
+      ]
+    },
+    "thrombosis_prediction": {
+      "path": "data/benchmarks/bird/databases/thrombosis_prediction/thrombosis_prediction.sqlite",
+      "size_bytes": 7327744,
+      "sha256": "87583183c3dc472fba04de702965560a9d7c0a548836613f242317e0eeb83f00",
+      "table_count": 3,
+      "tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ]
+    },
+    "toxicology": {
+      "path": "data/benchmarks/bird/databases/toxicology/toxicology.sqlite",
+      "size_bytes": 2678784,
+      "sha256": "35ef27ae6bdfda530e125ed369666ac0abb8bc8c0bcc0ad09407f547ecb61a93",
+      "table_count": 4,
+      "tables": [
+        "atom",
+        "bond",
+        "connected",
+        "molecule"
+      ]
+    }
+  }
+}

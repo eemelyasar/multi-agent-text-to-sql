@@ -1,0 +1,58 @@
+[
+  {
+    "method": "basic_llm",
+    "difficulty": "moderate",
+    "completed": 1,
+    "correct": 0,
+    "partial_accuracy_pct": 0.0
+  },
+  {
+    "method": "basic_llm",
+    "difficulty": "simple",
+    "completed": 1,
+    "correct": 0,
+    "partial_accuracy_pct": 0.0
+  },
+  {
+    "method": "multi_agent",
+    "difficulty": "moderate",
+    "completed": 1,
+    "correct": 0,
+    "partial_accuracy_pct": 0.0
+  },
+  {
+    "method": "multi_agent",
+    "difficulty": "simple",
+    "completed": 1,
+    "correct": 0,
+    "partial_accuracy_pct": 0.0
+  },
+  {
+    "method": "rag_llm",
+    "difficulty": "moderate",
+    "completed": 1,
+    "correct": 0,
+    "partial_accuracy_pct": 0.0
+  },
+  {
+    "method": "rag_llm",
+    "difficulty": "simple",
+    "completed": 1,
+    "correct": 0,
+    "partial_accuracy_pct": 0.0
+  },
+  {
+    "method": "single_react",
+    "difficulty": "moderate",
+    "completed": 1,
+    "correct": 0,
+    "partial_accuracy_pct": 0.0
+  },
+  {
+    "method": "single_react",
+    "difficulty": "simple",
+    "completed": 1,
+    "correct": 0,
+    "partial_accuracy_pct": 0.0
+  }
+]

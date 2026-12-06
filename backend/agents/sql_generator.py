@@ -128,3 +128,33 @@ class SQLGeneratorAgent:
             sql = sql[3:].strip()
 
         return sql
+
+
+    # REVISION_V2_REACT_GENERATION
+
+    def generate_with_tools(
+        self,
+        question,
+        plan,
+        schema,
+        retrieved_documents=None,
+        previous_error=None,
+        max_steps=8,
+        max_executions=5,
+    ):
+
+        from backend.agents.react_generator import (
+            ReactSQLGenerator,
+        )
+
+        return ReactSQLGenerator(
+            client=llm,
+        ).generate(
+            question=question,
+            plan=plan,
+            schema=schema,
+            retrieved_documents=retrieved_documents,
+            previous_error=previous_error,
+            max_steps=max_steps,
+            max_executions=max_executions,
+        )

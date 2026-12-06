@@ -128,6 +128,10 @@ class QueryResponse(BaseModel):
 
     metrics: WorkflowMetricsResponse
 
+    tool_trace: list[dict] = Field(default_factory=list)
+    tool_steps: int = 0
+    tool_executions: int = 0
+
 
 class APIErrorDetail(BaseModel):
 

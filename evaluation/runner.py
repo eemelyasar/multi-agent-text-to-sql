@@ -1,3 +1,8 @@
+from backend.agents.react_generator import (
+    MAX_TOOL_STEPS,
+    MAX_SQL_EXECUTIONS,
+)
+
 import argparse
 import csv
 import hashlib
@@ -215,6 +220,18 @@ def create_manifest(dataset):
             settings.max_agent_iterations
         ),
         "single_react_action_budget": 8,
+
+        "multi_agent_react_enabled": True,
+        "multi_agent_tool_step_budget": (
+            MAX_TOOL_STEPS
+        ),
+        "multi_agent_tool_execution_budget": (
+            MAX_SQL_EXECUTIONS
+        ),
+        "query_timeout_seconds": (
+            settings.query_timeout_seconds
+        ),
+
         "rate_limit_retries": (
             settings.llm_rate_limit_retries
         ),
@@ -351,6 +368,29 @@ def run_case(question, method):
         record["sql_history"] = result.get(
             "sql_history", []
         )
+
+        # REVISION_V2_BENCHMARK_TRACE
+
+        record["agent_history"] = result.get(
+            "agent_history", []
+        )
+
+        record["tool_trace"] = result.get(
+            "tool_trace", []
+        )
+
+        record["tool_steps"] = result.get(
+            "tool_steps", 0
+        )
+
+        record["tool_executions"] = result.get(
+            "tool_executions", 0
+        )
+
+        record["stop_reason"] = result.get(
+            "stop_reason"
+        )
+
 
         record["decision_history"] = result.get(
             "decision_history", []

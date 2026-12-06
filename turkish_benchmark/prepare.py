@@ -6,7 +6,42 @@ import hashlib
 from pathlib import Path
 from collections import Counter, defaultdict
 
-from evaluation.validate_bird import validate_reference
+
+from evaluation.database_context import use_database
+from turkish_benchmark.runner import execute_reference
+
+
+def validate_reference(question):
+
+    record = {
+        "question_id": question["id"],
+        "db_id": question["db_id"],
+        "success": False,
+        "row_count": None,
+        "error_type": None,
+        "error": None,
+    }
+
+    try:
+
+        with use_database(
+            question["database_path"]
+        ):
+
+            result = execute_reference(
+                question["reference_sql"]
+            )
+
+        record["success"] = result["success"]
+        record["row_count"] = result["row_count"]
+
+    except Exception as error:
+
+        record["error_type"] = type(error).__name__
+        record["error"] = str(error)
+
+    return record
+
 
 
 ROOT = Path("data/benchmarks/turkish")
@@ -19,6 +54,7 @@ SEED = 42
 
 
 def save_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
 
     path.write_text(
         json.dumps(

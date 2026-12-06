@@ -161,7 +161,7 @@ def controlled_workflow(monkeypatch):
 
 def test_workflow_returns_metrics(controlled_workflow):
 
-    result = wf.run_question("List customers")
+    result = wf.run_question("List customers", react_enabled=False)
 
     assert result["success"] is True
     assert "metrics" in result
@@ -171,7 +171,7 @@ def test_workflow_total_token_usage(controlled_workflow):
 
     metrics = wf.run_question(
         "List customers"
-    )["metrics"]
+    , react_enabled=False)["metrics"]
 
     assert metrics["prompt_tokens"] == 500
     assert metrics["completion_tokens"] == 125
@@ -185,7 +185,7 @@ def test_workflow_agent_metrics(controlled_workflow):
 
     metrics = wf.run_question(
         "List customers"
-    )["metrics"]
+    , react_enabled=False)["metrics"]
 
     assert set(metrics["agents"]) == {
         "orchestrator",
@@ -207,7 +207,7 @@ def test_workflow_schema_agent_has_no_llm_usage(
 
     metrics = wf.run_question(
         "List customers"
-    )["metrics"]
+    , react_enabled=False)["metrics"]
 
     schema = metrics["agents"]["schema"]
 
@@ -222,7 +222,7 @@ def test_workflow_agent_totals_match(
 
     metrics = wf.run_question(
         "List customers"
-    )["metrics"]
+    , react_enabled=False)["metrics"]
 
     for field in [
         "prompt_tokens",
@@ -247,7 +247,7 @@ def test_workflow_duration_is_recorded(
 
     metrics = wf.run_question(
         "List customers"
-    )["metrics"]
+    , react_enabled=False)["metrics"]
 
     assert metrics["total_duration_seconds"] > 0
 
@@ -262,7 +262,7 @@ def test_workflow_repeated_agents_accumulate(
 
     controlled_workflow["decision"] = "revise_once"
 
-    result = wf.run_question("List customers")
+    result = wf.run_question("List customers", react_enabled=False)
 
     assert result["success"] is True
 
@@ -281,7 +281,7 @@ def test_workflow_failure_metrics(
 
     controlled_workflow["decision"] = "uncertain"
 
-    result = wf.run_question("List customers")
+    result = wf.run_question("List customers", react_enabled=False)
 
     assert result["success"] is False
 
@@ -298,8 +298,8 @@ def test_sequential_workflow_metrics_are_isolated(
     controlled_workflow,
 ):
 
-    first = wf.run_question("List customers")
-    second = wf.run_question("Show customers")
+    first = wf.run_question("List customers", react_enabled=False)
+    second = wf.run_question("Show customers", react_enabled=False)
 
     assert first["metrics"]["total_tokens"] == 625
     assert second["metrics"]["total_tokens"] == 625
@@ -312,7 +312,7 @@ def test_workflow_scope_is_reset(
     controlled_workflow,
 ):
 
-    wf.run_question("List customers")
+    wf.run_question("List customers", react_enabled=False)
 
     assert get_current_usage() is None
 
@@ -334,7 +334,7 @@ def test_workflow_scope_resets_after_exception(
 
     with pytest.raises(LLMTimeoutError):
 
-        wf.run_question("List customers")
+        wf.run_question("List customers", react_enabled=False)
 
     assert get_current_usage() is None
 
@@ -351,7 +351,7 @@ def test_nested_workflow_scope_isolation(
 
             result = wf.run_question(
                 "List customers"
-            )
+            , react_enabled=False)
 
             assert result["metrics"]["total_tokens"] == 625
 

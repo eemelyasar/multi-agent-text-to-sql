@@ -1,0 +1,114 @@
+[
+  {
+    "method": "basic_llm",
+    "difficulty": "easy",
+    "completed": 1,
+    "correct": 1,
+    "partial_accuracy_pct": 100.0
+  },
+  {
+    "method": "basic_llm",
+    "difficulty": "extra",
+    "completed": 2,
+    "correct": 2,
+    "partial_accuracy_pct": 100.0
+  },
+  {
+    "method": "basic_llm",
+    "difficulty": "hard",
+    "completed": 1,
+    "correct": 1,
+    "partial_accuracy_pct": 100.0
+  },
+  {
+    "method": "basic_llm",
+    "difficulty": "medium",
+    "completed": 3,
+    "correct": 2,
+    "partial_accuracy_pct": 66.6667
+  },
+  {
+    "method": "multi_agent",
+    "difficulty": "easy",
+    "completed": 1,
+    "correct": 1,
+    "partial_accuracy_pct": 100.0
+  },
+  {
+    "method": "multi_agent",
+    "difficulty": "extra",
+    "completed": 2,
+    "correct": 1,
+    "partial_accuracy_pct": 50.0
+  },
+  {
+    "method": "multi_agent",
+    "difficulty": "hard",
+    "completed": 1,
+    "correct": 1,
+    "partial_accuracy_pct": 100.0
+  },
+  {
+    "method": "multi_agent",
+    "difficulty": "medium",
+    "completed": 2,
+    "correct": 1,
+    "partial_accuracy_pct": 50.0
+  },
+  {
+    "method": "rag_llm",
+    "difficulty": "easy",
+    "completed": 1,
+    "correct": 1,
+    "partial_accuracy_pct": 100.0
+  },
+  {
+    "method": "rag_llm",
+    "difficulty": "extra",
+    "completed": 2,
+    "correct": 1,
+    "partial_accuracy_pct": 50.0
+  },
+  {
+    "method": "rag_llm",
+    "difficulty": "hard",
+    "completed": 1,
+    "correct": 1,
+    "partial_accuracy_pct": 100.0
+  },
+  {
+    "method": "rag_llm",
+    "difficulty": "medium",
+    "completed": 2,
+    "correct": 2,
+    "partial_accuracy_pct": 100.0
+  },
+  {
+    "method": "single_react",
+    "difficulty": "easy",
+    "completed": 1,
+    "correct": 1,
+    "partial_accuracy_pct": 100.0
+  },
+  {
+    "method": "single_react",
+    "difficulty": "extra",
+    "completed": 2,
+    "correct": 1,
+    "partial_accuracy_pct": 50.0
+  },
+  {
+    "method": "single_react",
+    "difficulty": "hard",
+    "completed": 1,
+    "correct": 1,
+    "partial_accuracy_pct": 100.0
+  },
+  {
+    "method": "single_react",
+    "difficulty": "medium",
+    "completed": 2,
+    "correct": 1,
+    "partial_accuracy_pct": 50.0
+  }
+]

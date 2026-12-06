@@ -342,7 +342,7 @@ def test_run_question_returns_approved_result(
         lambda **kwargs: make_validation("accept"),
     )
 
-    result = workflow.run_question("Siparisleri goster.")
+    result = workflow.run_question("Siparisleri goster.", react_enabled=False)
 
     assert result["success"] is True
     assert result["decision"] == "accept"
@@ -361,7 +361,7 @@ def test_run_question_hides_rejected_result(
         lambda **kwargs: make_validation("uncertain"),
     )
 
-    result = workflow.run_question("Siparisleri goster.")
+    result = workflow.run_question("Siparisleri goster.", react_enabled=False)
 
     assert result["success"] is False
     assert result["query_result"] == {}
@@ -381,7 +381,7 @@ def test_run_question_returns_execution_history(
         lambda **kwargs: make_validation(next(decisions)),
     )
 
-    result = workflow.run_question("Siparisleri goster.")
+    result = workflow.run_question("Siparisleri goster.", react_enabled=False)
 
     assert result["attempts"] == 2
     assert result["validation_attempts"] == 2

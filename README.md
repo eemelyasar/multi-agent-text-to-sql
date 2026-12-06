@@ -81,7 +81,7 @@ Never include real API keys in shared project files.
 
 Start the FastAPI server:
 
-    python -m uvicorn backend.api:app --port 8000
+    LLM_INVALID_RESPONSE_RECOVERY=1 python -m uvicorn backend.api:app --port 8000
 
 API endpoints:
 
@@ -178,7 +178,7 @@ All 250 final reference SQL queries were verified.
 
 Dry run:
 
-    python -m evaluation.bird_runner --dry-run
+    python -m evaluation.revision_benchmark --dataset bird --phase final --dry-run
 
 Run or resume:
 
@@ -208,7 +208,7 @@ All 50 reference SQL queries were independently verified.
 
 Dry run:
 
-    python -m turkish_benchmark.runner --dry-run
+    python -m evaluation.revision_benchmark --dataset turspider --phase final --dry-run
 
 Run or resume:
 
@@ -233,9 +233,9 @@ Check installed dependencies:
 
     python -m pip check
 
-Recorded test status on December 2, 2026:
+Recorded test status on December 6, 2026:
 
-- 891 automated tests passed.
+- 982 automated tests passed.
 - 250 BIRD reference queries verified.
 - 50 TURSpider reference queries verified.
 - BIRD source integrity check passed.
@@ -244,19 +244,27 @@ Reference verification does not represent model accuracy.
 
 ## 13. Experimental Status
 
-As of December 2, 2026:
+Recorded on December 6, 2026.
 
-| Benchmark | Planned | Completed |
-|-----------|---------|-----------|
-| BIRD | 1000 | 3 |
-| TURSpider | 200 | 0 |
+| Experiment | Planned | Completed |
+|---|---:|---:|
+| BIRD pilot | 8 | 8 |
+| TURSpider pilot | 4 | 4 |
+| BIRD final | 1000 | 0 |
+| TURSpider final | 200 | 25 |
 
-The live benchmark was interrupted by Groq rate limits.
+Total completed live experiments: 37.
 
-The remaining experiments must be completed before reporting
-final academic execution accuracy.
+Known token consumption across recorded attempts:
+147,902 tokens. Some provider usage measurements are missing.
 
-Development pilots must not be combined with final results.
+Final academic evaluation was paused due to runtime
+and API resource constraints.
+
+Pilot and final results are reported separately.
+Partial results do not establish general model superiority.
+
+See revision_reports/ACADEMIC_RESULTS.md.
 
 ## 14. Reproducibility and Checkpoints
 
@@ -289,9 +297,8 @@ provider-side usage limits.
 - Semantic validation can make incorrect decisions.
 - Benchmark protocols differ from the complete official
   evaluation implementations.
-- Browser-based CSV download requires final verification.
-- The Turkish benchmark live generation and resume path
-  has not yet been verified through a complete API run.
+- Browser CSV download was verified with a three-row result. Live NULL export remains unverified.
+- The TURSpider pilot completed successfully. The final benchmark remains incomplete.
 
 ## 16. Dataset Sources
 
@@ -311,4 +318,321 @@ https://doi.org/10.1109/ACCESS.2024.3498841
 Dataset redistribution requires separate license verification.
 External benchmark databases should be obtained from their
 original sources rather than included in a public delivery.
+
+
+
+## 17. Reconstructing external benchmark datasets
+
+Run all commands from the project root.
+
+External benchmark databases and raw question files
+are not included in the delivery archive.
+
+### BIRD Mini-Dev
+
+Official repository:
+https://github.com/bird-bench/mini_dev
+
+Question source:
+https://huggingface.co/datasets/birdsql/bird_mini_dev
+
+Pinned question revision:
+
+    5b256b5a9c17478f06ed6912612e9a14d17065c8
+
+Obtain mini_dev_complete.zip through the official
+distribution and place it at:
+
+    data/benchmarks/bird/raw/mini_dev_complete.zip
+
+The question source can be downloaded automatically
+using the pinned Hugging Face revision:
+
+    python -m evaluation.prepare_bird
+
+Alternatively, supply the original pinned question file:
+
+    python -m evaluation.prepare_bird --local-source path/to/mini_dev_sqlite.jsonl
+
+Then reconstruct the final sample and schema dictionary:
+
+    python -m evaluation.prepare_bird_final
+    python -m evaluation.bird_dictionary
+    python -m evaluation.revision_benchmark --dataset bird --phase final --dry-run
+
+The final sample must match the original recorded SHA256.
+The three development pilot questions remain excluded.
+
+### TURSpider
+
+Official repository:
+https://github.com/alibugra/TURSpider
+
+Recorded revision:
+
+    49bb962d60bac1718e33113fb8ca4a7824e53bb2
+
+Obtain the repository at:
+
+    data/benchmarks/turkish/official
+
+Required files:
+
+    official/data/dev.csv
+    official/database/database_part1.zip
+    official/database/database_part2.zip
+
+Keep the repository's Git metadata for revision verification.
+
+The dev.csv file is tab-separated.
+
+Preparation:
+
+    python -m turkish_benchmark.prepare_sources
+    python -m turkish_benchmark.prepare
+    python -m evaluation.revision_benchmark --dataset turspider --phase final --dry-run
+
+The source preparation step extracts SQLite databases
+and generates data/benchmarks/turkish/manifest.json.
+
+The existing deterministic sample selection is preserved.
+
+The reference evaluator supports read-only SELECT,
+UNION, INTERSECT and EXCEPT.
+
+External data redistribution requires permission.
+The dataset preparation scripts do not grant such permission.
+
+### Experiment versioning
+
+Previous experiment checkpoints belong to the original
+architecture. Revised code must use separate experiment
+output directories and manifests.
+
+Reference validation is not model execution accuracy.
+
+
+## Multi-Agent ReAct revision
+
+The default Multi-Agent workflow now contains an
+application-managed ReAct generation stage.
+
+Available tools:
+
+- search_schema
+- get_table_info
+- execute_candidate
+- finish
+
+The per-question budget is eight model action steps
+and five candidate tool executions.
+
+Independent Validator executions are separate from
+the candidate tool execution budget.
+
+Candidate execution uses the existing read-only
+SQL executor and SQL security policy.
+
+A successful candidate execution is not equivalent
+to semantic acceptance.
+
+The independent Validator remains responsible for
+acceptance, correction, retrieval and replanning.
+
+The classic SQL generator remains available through
+the explicit react_enabled=False workflow option.
+
+ReAct is enabled by default in production.
+
+The HTTP query response includes:
+
+- tool_trace
+- tool_steps
+- tool_executions
+
+The Streamlit Agent Workflow tab displays the tool
+execution trace, observations and Validator decisions.
+
+Benchmark records preserve the same tool history.
+
+Public traces do not include raw SQL result samples.
+
+### SQL correctness regression
+
+Controlled SQLite fixtures cover:
+
+- All-order counts.
+- Unrequested status filters.
+- Top-N sorting and limits.
+- Date boundary conditions.
+- Customers without orders.
+- Invalid column references.
+- JOIN relationships and aggregation.
+- Incorrect aggregation functions.
+- Empty query results.
+- Row multiplication caused by JOIN operations.
+
+The explicit unfiltered count guard is limited to
+specific direct all-orders count questions.
+
+General semantic filtering and aggregation correctness
+still require independent semantic validation.
+
+### SQL coverage
+
+The production SQL security policy permits
+SELECT and UNION root statements.
+
+#### BIRD
+
+Questions: 250
+
+- Select: 248
+- Union: 2
+
+#### TURSpider
+
+Questions: 50
+
+- Intersect: 4
+- Select: 45
+- Union: 1
+
+
+
+Reference queries using INTERSECT or EXCEPT may
+exceed the current production root statement scope.
+
+Equivalent supported SELECT formulations may
+still solve those questions.
+
+The independent TURSpider reference executor has
+a broader read-only compound query scope.
+
+This difference must be disclosed in academic
+benchmark interpretation.
+
+### Validation evidence
+
+Automated tests verify controlled application
+behavior. They do not establish live model accuracy.
+
+Controlled token accounting is not a measurement
+of actual Groq provider token consumption.
+
+Browser CSV download was manually verified. This is separate from Streamlit automated tests.
+
+Previous academic experiment records belong to
+the previous architecture. They must not be mixed
+with the revised experiment manifests.
+
+
+## Revision V2 academic experiments
+
+The revised benchmark entry point is:
+
+    python -m evaluation.revision_benchmark
+
+Pilot runs:
+
+    python -m evaluation.revision_benchmark --dataset bird --phase pilot
+    python -m evaluation.revision_benchmark --dataset turspider --phase pilot
+
+Final runs:
+
+    python -m evaluation.revision_benchmark --dataset turspider --phase final --token-budget 150000
+    python -m evaluation.revision_benchmark --dataset bird --phase final --token-budget 150000
+
+Resume only with the original compatible benchmark source and manifest. The final delivery source includes later corrections and must not be mixed with existing checkpoints.
+
+Completed question-method pairs are skipped.
+Experiment manifests reject incompatible configuration
+or source changes.
+
+Pilot records and final records are stored separately.
+
+BIRD uses set-based execution comparison and strict
+result comparison.
+
+TURSpider uses ordered exact-row comparison.
+These implementations are adapted local evaluation
+protocols, not claims of official leaderboard scores.
+
+Multi-Agent cost includes its natural-language Answer
+Agent. The other methods primarily generate and
+execute SQL, so the workload difference must be
+considered in cost comparisons.
+
+API failures are recorded separately from completed
+SQL accuracy outcomes.
+
+Incomplete experiment accuracy is partial.
+Final accuracy is not reported before completion.
+
+The session token budget is checked between cases.
+It is not a hard provider-side token limit.
+
+Known usage excludes unavailable provider usage.
+All attempted usage and completed-case usage are
+reported separately.
+
+The default pause between cases is 65 seconds.
+
+
+## Final delivery acceptance
+
+The December 6, 2026 delivery revision includes:
+
+- 982 passing automated tests.
+- Successful dependency verification.
+- Live FastAPI and Streamlit operation.
+- Turkish customer count query.
+- Multi-table JOIN and discounted spending query.
+- Negative numeric filter support.
+- Empty-result handling.
+- Monthly grouping and chronological sorting.
+- STRFTIME, DATE and restricted DATETIME filter support.
+- Browser CSV download with Turkish characters.
+- ReAct tool history visualization.
+- Bounded invalid-response recovery for live use.
+
+The optional environment variable
+LLM_INVALID_RESPONSE_RECOVERY=1 enables one additional
+recovery attempt when the provider returns invalid or empty
+content. Rate-limit handling remains separate.
+
+Provider recovery is not guaranteed.
+
+### Remaining limitations
+
+- The academic final evaluation is incomplete.
+- The delivery source includes corrections made after
+  the recorded benchmark experiments.
+- Existing benchmark results belong to the earlier
+  frozen experiment source, not the final delivery revision.
+- Live observation-driven ReAct decision changes have
+  not been independently demonstrated.
+- The live browser CSV test did not include NULL values.
+- The discounted-spending query was executed successfully
+  but its numerical accuracy was not independently audited.
+- Natural-language explanations remain model-dependent.
+- SQL validation is not a formal proof of semantic correctness.
+- External datasets require separate acquisition and
+  redistribution permission.
+
+### Delivery contents
+
+This distribution contains application source code,
+automated tests, the demo SQLite database, preparation
+scripts, selected experiment metadata and aggregate reports.
+
+API keys, virtual environments, external databases,
+raw benchmark questions, raw checkpoints, runtime logs,
+and embedding caches are excluded.
+
+Academic benchmark reconstruction requires obtaining
+the original dataset sources separately.
+
+Existing experiment checkpoints remain in the local
+research working directory.
 

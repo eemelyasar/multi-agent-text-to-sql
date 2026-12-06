@@ -1,0 +1,17 @@
+﻿method,difficulty,completed,correct,partial_accuracy_pct
+basic_llm,easy,1,1,100.0
+basic_llm,extra,2,2,100.0
+basic_llm,hard,1,1,100.0
+basic_llm,medium,3,2,66.6667
+multi_agent,easy,1,1,100.0
+multi_agent,extra,2,1,50.0
+multi_agent,hard,1,1,100.0
+multi_agent,medium,2,1,50.0
+rag_llm,easy,1,1,100.0
+rag_llm,extra,2,1,50.0
+rag_llm,hard,1,1,100.0
+rag_llm,medium,2,2,100.0
+single_react,easy,1,1,100.0
+single_react,extra,2,1,50.0
+single_react,hard,1,1,100.0
+single_react,medium,2,1,50.0

@@ -1,3 +1,12 @@
+
+# REVISION_V2_REACT_WORKFLOW
+
+from backend.agents.react_generator import (
+    ReactGenerationError,
+    MAX_TOOL_STEPS,
+    MAX_SQL_EXECUTIONS,
+)
+
 from backend.retrieval.context_budget import (
     rag_document_budget,
     rag_character_budget,
@@ -58,6 +67,10 @@ class AgentState(TypedDict, total=False):
     query_result: dict
 
     stop_reason: str
+    tool_trace: list[dict]
+    tool_steps: int
+    tool_executions: int
+    react_enabled: bool
 
 
 def create_initial_state(question: str) -> AgentState:
@@ -89,6 +102,11 @@ def create_initial_state(question: str) -> AgentState:
         "relationships": [],
         "query_result": {},
         "stop_reason": "",
+        "tool_trace": [],
+        "tool_steps": 0,
+        "tool_executions": 0,
+        "react_enabled": False,
+
     }
 
 
@@ -339,31 +357,121 @@ def planner_node(state: AgentState) -> dict:
 def generator_node(state: AgentState) -> dict:
     attempts = state.get("attempts", 0) + 1
 
-    sql = sql_generator_agent.generate(
-        question=state["question"],
-        plan=state["plan"],
-        schema=state["schema"],
-        retrieved_documents=state.get(
-            "retrieved_documents",
-            [],
-        ),
-        previous_error=(
-            (
-                str(state.get("error") or "")
-                + "\\nPrevious rejected SQL:\\n"
-                + str(state.get("sql") or "")
-                + "\\nCorrect the reported issue. "
-                + "Do not repeat an unchanged rejected query."
-            )
+    tool_trace = list(state.get("tool_trace", []))
+    tool_steps = state.get("tool_steps", 0)
+    tool_executions = state.get("tool_executions", 0)
+
+    if state.get("react_enabled"):
+
+        previous_error = (
+            str(state.get("error") or "")
+            + "\nPrevious rejected SQL:\n"
+            + str(state.get("sql") or "")
             if state.get("error")
-            and state.get("sql")
-            else state.get("error") or None
-        ),
-    )
+            else None
+        )
+
+        try:
+
+            generated = sql_generator_agent.generate_with_tools(
+                question=state["question"],
+                plan=state["plan"],
+                schema=state["schema"],
+                retrieved_documents=state.get(
+                    "retrieved_documents", []
+                ),
+                previous_error=previous_error,
+                max_steps=MAX_TOOL_STEPS - tool_steps,
+                max_executions=(
+                    MAX_SQL_EXECUTIONS - tool_executions
+                ),
+            )
+
+        except ReactGenerationError as error:
+
+            return {
+                "sql": "",
+                "success": False,
+                "attempts": attempts,
+                "decision": "uncertain",
+                "next_action": "failure",
+                "error": str(error),
+                "stop_reason": "react_generation_failed",
+                "query_result": {},
+                "validation": {},
+                "tool_trace": [
+                    *tool_trace,
+                    *[
+                        {
+                            **record,
+                            "step": (
+                                tool_steps
+                                + record.get("step", 0)
+                            ),
+                            "attempt": attempts,
+                        }
+                        for record in error.trace
+                    ],
+                ],
+                "tool_steps": tool_steps + error.steps,
+                "tool_executions": (
+                    tool_executions + error.executions
+                ),
+                "agent_history": [
+                    *state.get("agent_history", []),
+                    "generate",
+                ],
+            }
+
+        sql = generated["sql"]
+
+        tool_trace.extend(
+            {
+                **record,
+                "step": (
+                    tool_steps + record.get("step", 0)
+                ),
+                "attempt": attempts,
+            }
+            for record in generated["trace"]
+        )
+
+        tool_steps += generated["steps"]
+
+        tool_executions += generated["executions"]
+
+    else:
+
+        sql = sql_generator_agent.generate(
+            question=state["question"],
+            plan=state["plan"],
+            schema=state["schema"],
+            retrieved_documents=state.get(
+                "retrieved_documents",
+                [],
+            ),
+            previous_error=(
+                (
+                    str(state.get("error") or "")
+                    + "\\nPrevious rejected SQL:\\n"
+                    + str(state.get("sql") or "")
+                    + "\\nCorrect the reported issue. "
+                    + "Do not repeat an unchanged rejected query."
+                )
+                if state.get("error")
+                and state.get("sql")
+                else state.get("error") or None
+            ),
+        )
 
     return {
         "sql": sql,
         "attempts": attempts,
+
+        "tool_trace": tool_trace,
+        "tool_steps": tool_steps,
+        "tool_executions": tool_executions,
+        "next_action": "validate",
         "error": "",
         "previous_error": (
             state.get("error")
@@ -416,6 +524,25 @@ def validator_node(state: AgentState) -> dict:
     return {
         "validation": validation,
         "decision": decision,
+
+        "tool_trace": [
+            *state.get("tool_trace", []),
+            {
+                "agent": "validate",
+                "tool": "independent_validator",
+                "success": (
+                    validation.get("valid", False)
+                    and decision == "accept"
+                ),
+                "observation": (
+                    "Candidate accepted."
+                    if decision == "accept"
+                    else "Candidate requires correction or review."
+                ),
+                "decision": decision,
+                "next_action": next_action,
+            },
+        ],
         "next_action": next_action,
         "feedback": feedback,
         "decision_history": [
@@ -681,7 +808,21 @@ def build_workflow():
 
     graph.add_edge("schema", "planner")
     graph.add_edge("planner", "generate")
-    graph.add_edge("generate", "validate")
+
+    graph.add_conditional_edges(
+        "generate",
+        lambda state: (
+            "failure"
+            if state.get("stop_reason")
+            == "react_generation_failed"
+            else "validate"
+        ),
+        {
+            "failure": "failure",
+            "validate": "validate",
+        },
+    )
+
 
     graph.add_conditional_edges(
         "validate",
@@ -715,9 +856,12 @@ def get_workflow_recursion_limit() -> int:
     )
 
 
-def _run_question(question: str) -> dict[str, Any]:
+def _run_question(question: str, react_enabled: bool = False) -> dict[str, Any]:
     result = workflow.invoke(
-        create_initial_state(question),
+        {
+            **create_initial_state(question),
+            "react_enabled": react_enabled,
+        },
         config={
             "recursion_limit": get_workflow_recursion_limit(),
         },
@@ -754,11 +898,15 @@ def _run_question(question: str) -> dict[str, Any]:
         "decision_history": result.get("decision_history", []),
         "error_history": result.get("error_history", []),
         "agent_history": result.get("agent_history", []),
+
+        "tool_trace": result.get("tool_trace", []),
+        "tool_steps": result.get("tool_steps", 0),
+        "tool_executions": result.get("tool_executions", 0),
     }
 
 
 
-def run_question(question: str) -> dict[str, Any]:
+def run_question(question: str, *, react_enabled: bool = True) -> dict[str, Any]:
 
     started_at = perf_counter()
 
@@ -776,7 +924,12 @@ def run_question(question: str) -> dict[str, Any]:
 
         try:
 
-            result = _run_question(question)
+
+            result = _run_question(
+                question,
+                react_enabled=react_enabled,
+            )
+
 
         except Exception as error:
 

@@ -1,0 +1,30 @@
+[
+  {
+    "method": "basic_llm",
+    "difficulty": "easy",
+    "completed": 1,
+    "correct": 1,
+    "partial_accuracy_pct": 100.0
+  },
+  {
+    "method": "multi_agent",
+    "difficulty": "easy",
+    "completed": 1,
+    "correct": 1,
+    "partial_accuracy_pct": 100.0
+  },
+  {
+    "method": "rag_llm",
+    "difficulty": "easy",
+    "completed": 1,
+    "correct": 1,
+    "partial_accuracy_pct": 100.0
+  },
+  {
+    "method": "single_react",
+    "difficulty": "easy",
+    "completed": 1,
+    "correct": 1,
+    "partial_accuracy_pct": 100.0
+  }
+]
