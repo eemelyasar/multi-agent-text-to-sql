@@ -186,6 +186,75 @@ def get_result_scope(
     }
 
 
+
+# REVISION_V3_NULL_ANSWER
+
+def render_null_result(query_result: dict) -> str | None:
+    """Preserve SQL NULL without relying on model interpretation."""
+
+    if query_result.get("success") is False:
+        return None
+
+    rows = query_result.get("rows") or []
+    columns = query_result.get("columns") or []
+
+    if not rows or not columns:
+        return None
+
+    if not any(
+        value is None
+        for row in rows
+        for value in row
+    ):
+        return None
+
+    def render_cell(value):
+        if value is None:
+            return "NULL"
+
+        return (
+            str(value)
+            .replace("|", r"\|")
+            .replace("\r", " ")
+            .replace("\n", " ")
+        )
+
+    header = "| " + " | ".join(
+        render_cell(column) for column in columns
+    ) + " |"
+
+    separator = "| " + " | ".join(
+        "---" for _ in columns
+    ) + " |"
+
+    lines = [
+        "**SQL Result / SQL Sonucu**",
+        "",
+        header,
+        separator,
+    ]
+
+    for row in rows[:20]:
+        lines.append(
+            "| " + " | ".join(
+                render_cell(value) for value in row
+            ) + " |"
+        )
+
+    lines.extend([
+        "",
+        "NULL = No value / Değer yok.",
+        "0 = Numeric zero / Sayısal sıfır.",
+    ])
+
+    if len(rows) > 20 or query_result.get("truncated"):
+        lines.append(
+            "Partial result preview / Kısmi sonuç önizlemesi."
+        )
+
+    return "\n".join(lines)
+
+
 class AnswerAgent:
     def answer(
         self,
@@ -209,6 +278,11 @@ class AnswerAgent:
                 )
             },
         }
+
+        null_answer = render_null_result(query_result)
+
+        if null_answer is not None:
+            return null_answer
 
         return llm.generate(
             system_prompt=ANSWER_SYSTEM_PROMPT,

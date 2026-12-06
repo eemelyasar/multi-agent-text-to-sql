@@ -227,6 +227,7 @@ class SQLValidatorAgent:
             exp.LT,
             exp.LTE,
             exp.Between,
+            exp.In,
         )
 
         def flatten_conditions(expression):
@@ -407,7 +408,25 @@ class SQLValidatorAgent:
 
             operator = type(condition).__name__
 
-            if isinstance(condition, exp.Between):
+            # REVISION_V3_IN_FILTER
+            if isinstance(condition, exp.In):
+
+                if (
+                    condition.args.get("query") is not None
+                    or condition.args.get("unnest") is not None
+                    or condition.args.get("field") is not None
+                    or not condition.expressions
+                ):
+                    raise ValueError(
+                        "Desteklenmeyen IN filtresi."
+                    )
+
+                values = tuple(sorted({
+                    normalize_value(value)
+                    for value in condition.expressions
+                }))
+
+            elif isinstance(condition, exp.Between):
                 values = (
                     normalize_value(condition.args["low"]),
                     normalize_value(condition.args["high"]),

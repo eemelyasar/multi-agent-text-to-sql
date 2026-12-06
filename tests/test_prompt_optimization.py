@@ -288,37 +288,35 @@ def test_answer_removes_redundant_metadata(
 def test_answer_preserves_duplicate_columns_and_null(
     monkeypatch,
 ):
-
-    captured = {}
-
-    def generate(**kwargs):
-
-        captured.update(
-            json.loads(kwargs["user_prompt"])
+    def forbidden(*args, **kwargs):
+        raise AssertionError(
+            "NULL results must not be reinterpreted by the model"
         )
-
-        return "Example result"
 
     monkeypatch.setattr(
         answer_agent.llm,
         "generate",
-        generate,
+        forbidden,
     )
 
-    answer_agent.AnswerAgent().answer(
+    result = {
+        "success": True,
+        "columns": ["id", "id"],
+        "rows": [[1, None]],
+        "row_count": 1,
+        "truncated": True,
+    }
+
+    answer = answer_agent.AnswerAgent().answer(
         question="List identifiers",
         sql="SELECT 1 AS id, NULL AS id",
-        query_result={
-            "success": True,
-            "columns": ["id", "id"],
-            "rows": [[1, None]],
-            "row_count": 1,
-            "truncated": True,
-        },
+        query_result=result,
     )
 
-    result = captured["query_result"]
+    assert "| id | id |" in answer
+    assert "| 1 | NULL |" in answer
+    assert "| 1 | 0 |" not in answer
+    assert "Partial result preview" in answer
 
     assert result["columns"] == ["id", "id"]
     assert result["rows"] == [[1, None]]
-    assert result["truncated"] is True

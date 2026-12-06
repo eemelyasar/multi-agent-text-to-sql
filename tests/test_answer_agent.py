@@ -42,9 +42,29 @@ def test_answer_preserves_duplicate_columns(monkeypatch):
 def test_answer_preserves_null_values(monkeypatch):
     result = execute_sql("SELECT NULL AS x")
 
-    captured = capture_answer_context(monkeypatch, result)
+    assert result["rows"] == [[None]]
 
-    assert captured["context"]["query_result"]["rows"] == [[None]]
+    def forbidden(*args, **kwargs):
+        raise AssertionError(
+            "NULL results must not require model interpretation"
+        )
+
+    monkeypatch.setattr(
+        answer_agent.llm,
+        "generate",
+        forbidden,
+    )
+
+    answer = answer_agent.AnswerAgent().answer(
+        question="Sonuclari goster.",
+        sql="SELECT NULL AS x",
+        query_result=result,
+    )
+
+    assert "| x |" in answer
+    assert "| NULL |" in answer
+    assert "| 0 |" not in answer
+    assert "Değer yok" in answer
 
 
 def test_answer_preserves_empty_results(monkeypatch):

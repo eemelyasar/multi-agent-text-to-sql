@@ -1,0 +1,22 @@
+========== V3 SQL ACCEPTANCE ==========
+IN FILTER: PASSED
+JOIN VALIDATION: PASSED
+INDEPENDENT SQL COMPARISON: PASSED
+NULL PRESERVATION: PASSED
+ZERO PRESERVATION: PASSED
+
+========== GENERATED ANSWER ==========
+**SQL Result / SQL Sonucu**
+
+| order_item_id | product_name | discount |
+| --- | --- | --- |
+| 1 | Laptop | NULL |
+| 2 | Kulaklık | 0.0 |
+
+NULL = No value / Değer yok.
+0 = Numeric zero / Sayısal sıfır.
+
+ANSWER GENERATION WITHOUT API: PASSED
+ORIGINAL DATABASE: UNCHANGED
+TEMPORARY DATABASE: REMOVED
+========== ALL CHECKS PASSED ==========

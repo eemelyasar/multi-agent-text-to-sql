@@ -1,3 +1,45 @@
+# Text-to-SQL — V3 Revision
+
+## Latest revision status
+
+- Offline regression tests: 1004/1004 passed.
+- New regression tests: 22.
+- Two legacy NULL tests updated with backups.
+- Dependency check: passed.
+- Independent SQLite acceptance test: passed.
+
+## V3 improvements
+
+- Literal-list IN filter validation.
+- Filter values are compared without depending on list order.
+- Invalid filters and OR bypass attempts are rejected by
+  the planned-filter validation tests.
+- NULL-containing results use deterministic rendering.
+- SQL NULL and numeric zero are preserved separately.
+- NULL answer previews are limited to 20 rows.
+- Duplicate result column names are preserved.
+
+## Current limitations
+
+- IN subqueries and NOT IN are outside this revision.
+- V3 live model validation is pending.
+- Live observation-driven ReAct evidence is pending.
+- V3 academic benchmark performance has not been measured.
+
+## Academic benchmark status — frozen V2
+
+- TURSpider: 15/200
+- BIRD: 1/1000
+
+The experiments are incomplete due to API rate limits.
+Existing V2 results must not be attributed to V3.
+Offline test success is not benchmark execution accuracy.
+
+The README content below describes earlier V2 work.
+Version-specific results must be interpreted accordingly.
+
+---
+
 # Multi-Agent Text-to-SQL System
 
 A multi-agent Text-to-SQL system with retrieval-augmented
@@ -182,10 +224,7 @@ Dry run:
 
 Run or resume:
 
-    python -m evaluation.bird_runner \
-        --token-budget 150000 \
-        --pause 65 \
-        --output evaluation/results/bird_final_v1
+    python -m evaluation.revision_benchmark --dataset bird --phase final --token-budget 100000 --pause 65
 
 The BIRD-style execution comparison uses exact set
 equality of result rows.
@@ -212,10 +251,7 @@ Dry run:
 
 Run or resume:
 
-    python -m turkish_benchmark.runner \
-        --token-budget 150000 \
-        --pause 65 \
-        --output evaluation/results/turspider_v1
+    python -m evaluation.revision_benchmark --dataset turspider --phase final --token-budget 100000 --pause 65
 
 TURSpider-style execution comparison uses ordered,
 exact result row equality and preserves duplicates.
@@ -244,27 +280,43 @@ Reference verification does not represent model accuracy.
 
 ## 13. Experimental Status
 
-Recorded on December 6, 2026.
+Updated: December 6, 2026.
 
-| Experiment | Planned | Completed |
-|---|---:|---:|
-| BIRD pilot | 8 | 8 |
-| TURSpider pilot | 4 | 4 |
-| BIRD final | 1000 | 0 |
-| TURSpider final | 200 | 25 |
+### Current frozen V2 final evaluation
 
-Total completed live experiments: 37.
+| Dataset | Planned | Completed | Pending |
+|---|---:|---:|---:|
+| TURSpider | 200 | 15 | 185 |
+| BIRD | 1000 | 1 | 999 |
+| Total | 1200 | 16 | 1184 |
 
-Known token consumption across recorded attempts:
-147,902 tokens. Some provider usage measurements are missing.
+Known token consumption: 61,704.
+Calls with missing usage measurements: 12.
 
-Final academic evaluation was paused due to runtime
-and API resource constraints.
+Academic evaluation remains partial due to API
+rate limits and connection errors.
 
-Pilot and final results are reported separately.
-Partial results do not establish general model superiority.
+### Historical experiments
 
-See revision_reports/ACADEMIC_RESULTS.md.
+Earlier pilot and final experiments belong to
+previous experimental source versions.
+
+- BIRD pilot: 8 completed.
+- TURSpider pilot: 4 completed.
+- Earlier TURSpider final: 25 completed.
+
+These historical records are excluded from
+the current frozen V2 final evaluation.
+
+Partial results do not establish method superiority.
+
+Current working results are stored under:
+
+- runs/turspider_final/
+- runs/bird_final/
+
+Shareable aggregate reports are stored under
+revision_reports/.
 
 ## 14. Reproducibility and Checkpoints
 
@@ -297,7 +349,7 @@ provider-side usage limits.
 - Semantic validation can make incorrect decisions.
 - Benchmark protocols differ from the complete official
   evaluation implementations.
-- Browser CSV download was verified with a three-row result. Live NULL export remains unverified.
+- Browser CSV export was verified with NULL, zero and Turkish characters. Natural-language answers may incorrectly describe NULL as zero.
 - The TURSpider pilot completed successfully. The final benchmark remains incomplete.
 
 ## 16. Dataset Sources
@@ -522,9 +574,8 @@ of actual Groq provider token consumption.
 
 Browser CSV download was manually verified. This is separate from Streamlit automated tests.
 
-Previous academic experiment records belong to
-the previous architecture. They must not be mixed
-with the revised experiment manifests.
+Historical academic records remain separate from
+the current frozen V2 final experiments.
 
 
 ## Revision V2 academic experiments
@@ -543,7 +594,7 @@ Final runs:
     python -m evaluation.revision_benchmark --dataset turspider --phase final --token-budget 150000
     python -m evaluation.revision_benchmark --dataset bird --phase final --token-budget 150000
 
-Resume only with the original compatible benchmark source and manifest. The final delivery source includes later corrections and must not be mixed with existing checkpoints.
+Resume the current frozen V2 final experiments using their compatible manifests and local checkpoints. Historical checkpoints must remain separate.
 
 Completed question-method pairs are skipped.
 Experiment manifests reject incompatible configuration
@@ -583,7 +634,9 @@ The default pause between cases is 65 seconds.
 
 The December 6, 2026 delivery revision includes:
 
-- 982 passing automated tests.
+- 982 passing automated tests in a clean environment.
+- 300 successfully verified reference SQL queries.
+- 16 passing controlled ReAct tests.
 - Successful dependency verification.
 - Live FastAPI and Streamlit operation.
 - Turkish customer count query.
@@ -606,15 +659,16 @@ Provider recovery is not guaranteed.
 ### Remaining limitations
 
 - The academic final evaluation is incomplete.
-- The delivery source includes corrections made after
-  the recorded benchmark experiments.
-- Existing benchmark results belong to the earlier
-  frozen experiment source, not the final delivery revision.
+- Current V2 final experiments use compatible frozen
+  source manifests. Historical experiments remain separate.
 - Live observation-driven ReAct decision changes have
   not been independently demonstrated.
-- The live browser CSV test did not include NULL values.
-- The discounted-spending query was executed successfully
-  but its numerical accuracy was not independently audited.
+- Browser CSV NULL and zero export was verified.
+- Natural-language answers may incorrectly represent
+  NULL values as zero.
+- Planned IN filters may be rejected by the validator.
+- The completed-orders discounted total was independently
+  calculated as 88,150 and matched the live SQL result.
 - Natural-language explanations remain model-dependent.
 - SQL validation is not a formal proof of semantic correctness.
 - External datasets require separate acquisition and

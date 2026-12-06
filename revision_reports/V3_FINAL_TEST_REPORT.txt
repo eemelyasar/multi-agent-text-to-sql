@@ -1,0 +1,49 @@
+========== UPDATE LEGACY NULL TESTS ==========
+UPDATED: test_answer_preserves_null_values
+UPDATED: test_answer_preserves_duplicate_columns_and_null
+LEGACY TEST UPDATES: COMPLETE
+Original tests backed up.
+
+========== TARGETED REGRESSION ==========
+......................................                                   [100%]
+=============================== warnings summary ===============================
+../Text_to_SQL_Final_Verification_20261206_180734/Text_to_SQL_FINAL_20261206_145231/.venv/lib/python3.15/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings
+  /Users/emel/Desktop/Text_to_SQL_Final_Verification_20261206_180734/Text_to_SQL_FINAL_20261206_145231/.venv/lib/python3.15/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+38 passed, 17 warnings in 0.08s
+
+========== FULL V3 REGRESSION ==========
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 21%]
+........................................................................ [ 28%]
+........................................................................ [ 35%]
+........................................................................ [ 43%]
+........................................................................ [ 50%]
+........................................................................ [ 57%]
+........................................................................ [ 64%]
+........................................................................ [ 71%]
+........................................................................ [ 78%]
+........................................................................ [ 86%]
+........................................................................ [ 93%]
+....................................................................     [100%]
+=============================== warnings summary ===============================
+../Text_to_SQL_Final_Verification_20261206_180734/Text_to_SQL_FINAL_20261206_145231/.venv/lib/python3.15/site-packages/langsmith/_internal/_beta_decorator.py:92: 17 warnings
+  /Users/emel/Desktop/Text_to_SQL_Final_Verification_20261206_180734/Text_to_SQL_FINAL_20261206_145231/.venv/lib/python3.15/site-packages/langsmith/_internal/_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1004 passed, 17 warnings in 3.47s
+
+========== DEPENDENCY CHECK ==========
+No broken requirements found.
+
+========== V3 SOURCE SEPARATION ==========
+V2 unchanged: validator.py
+V2 unchanged: answer_agent.py
+V2 SOURCE SEPARATION: VERIFIED
+
+========== V3 VERIFICATION COMPLETE ==========
+New API calls requested: 0
